@@ -1,5 +1,4 @@
 
-### output files
 
 In the folder 'tests/output' you should be able to find the following folders:
 
