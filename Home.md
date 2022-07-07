@@ -1,7 +1,7 @@
 
 
 
-** Welcome to the read2tree wiki!**
+**Welcome to the read2tree wiki!**
 
 
 
