@@ -41,7 +41,7 @@ Then, click submit
 
 &nbsp;
 
-Step 5. Finally, after waiting for few mins/hours, a compressed file containing the fasta files of the marker genes is ready to download.
+Step 5. Finally, after waiting for few mins/hours (depending how large is your species set), a compressed file containing the FASTA files of the marker genes is ready to download.
 [[https://raw.githubusercontent.com/DessimozLab/read2tree/main/archive/wiki_images/oma_page_6.png|width=700px]]
 
 [[https://raw.githubusercontent.com/DessimozLab/read2tree/main/archive/wiki_images/oma_page_7.png|width=500px]]
