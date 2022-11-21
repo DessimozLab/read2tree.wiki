@@ -18,17 +18,16 @@ This wiki contains useful information for the read2tree package.
 
 
 
-Read2Tree is a package to infer Multiple Sequence Alignment which could be used to infer thee species tree. The input of R2T is DNA/RNA sequencing reads. 
+Read2Tree is a package to infer Multiple Sequence Alignment which could be used to infer thee species tree. The input of R2T is either DNA or RNA sequencing reads. 
 
-&nbsp;
 
-You can see how different Read2Tree is compared to the standard pipeline in the following image.
+You can see how different Read2Tree is compared to the standard pipeline of species tree inference in the following figure.
 
 [[https://raw.githubusercontent.com/DessimozLab/read2tree/main/archive/wiki_images/figure1.jpg|width=700px]]  
 
 &nbsp;
 
-Yo could also how it works and the intermediate files as follow
+Yo could also check how it works and the produced intermediate files as follow and described [here](https://github.com/DessimozLab/read2tree/wiki/output-files/).
 
 [[https://raw.githubusercontent.com/DessimozLab/read2tree/main/archive/wiki_images/figure_1sp.jpg|width=700px]]  
 &nbsp;
