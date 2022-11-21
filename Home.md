@@ -18,7 +18,6 @@ This wiki contains useful information for the read2tree package.
 
 
 
-
 Read2Tree is a package to infer Multiple Sequence Alignment which could be used to infer thee species tree. The input of R2T is DNA/RNA sequencing reads. 
 
 &nbsp;
@@ -33,5 +32,24 @@ Yo could also how it works and the intermediate files as follow
 
 [[https://raw.githubusercontent.com/DessimozLab/read2tree/main/archive/wiki_images/figure_1sp.jpg|width=700px]]  
 &nbsp;
+
+
+We actively help users to set up their system to use Read2Tree. Feel free to create a new issue [here](https://github.com/DessimozLab/read2tree/issues) or contact us by email.
+
+
+
+If you want to reproduce the results of the Read2Paper, you may check [here](https://github.com/dvdylus/read2tree_paper/tree/main). 
+Specifically, for covid analysis, check out this [instruction](https://github.com/dvdylus/read2tree_paper/blob/main/corona/README.md).
+
+We were able to infer the phylogeny for 10,283 covid species within reasonable computation time. 
+
+[[https://raw.githubusercontent.com/DessimozLab/read2tree/main/archive/wiki_images/covid1.jpg|width=300px]]  
+[[https://raw.githubusercontent.com/DessimozLab/read2tree/main/archive/wiki_images/covid2.jpg|width=400px]]  
+
+
+
+
+
+
 
 
