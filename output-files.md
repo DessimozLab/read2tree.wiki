@@ -1,6 +1,9 @@
 
+&nbsp;
 
 In the folder 'tests/output' you should be able to find the following folders:
+
+&nbsp;
 
 | folder/file  | description           | 
 | ------------- |-------------|
@@ -18,6 +21,8 @@ In the folder 'tests/output' you should be able to find the following folders:
 | concat_sample_1_dna.phy| concatenated alignments from 06 dna folder|
 | sample_1_all_cov.txt | summary of average numbers of reads used for selected sequences|
 | sample_1_all_sc.txt | summary of average consensus length of reconstructed sequences|
+
+&nbsp;
 
 You can check the inferred species tree for the sample and five reference species in Newick format:
 ```
