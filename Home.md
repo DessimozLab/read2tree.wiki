@@ -46,12 +46,5 @@ We were able to infer the phylogeny for 10,283 covid species within reasonable c
 [[https://raw.githubusercontent.com/DessimozLab/read2tree/main/archive/wiki_images/covid2.jpg|width=400px]]  
 
 
-
 And the final remark is that we actively help users to set up their system to use Read2Tree. Feel free to create a new issue [here](https://github.com/DessimozLab/read2tree/issues) or contact us by email.
-
-
-Thanks for using Read2Tree and hope you enjoyed it !
-Chao! 
-
-
 
