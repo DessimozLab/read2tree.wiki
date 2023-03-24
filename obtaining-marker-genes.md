@@ -6,6 +6,8 @@ To run read2tree two things are required as input:
 1) The DNA sequencing reads as FASTQ file(s).  
 2) A set of reference orthologous groups, i.e. marker genes. 
 
+We provide two sets of markergenes for Mammalia and Bacteria [here](https://github.com/DessimozLab/read2tree/tree/main/archive/set_marker_genes). These could be used along with the arguments `--standalone_path marker_genes/ --dna_reference {bacteria/mammalia}_cnda.fa `.  However, we recommend using OMA browser to download set of marker genes tailored for the clade of interest to accurately infer the species tree.  
+
 
 In this page we describe how to obtain the latter using OMA browser.
 
@@ -66,6 +68,9 @@ Step 5. Finally, after waiting for few mins/hours (depending how large is your s
 [[https://raw.githubusercontent.com/DessimozLab/read2tree/main/archive/wiki_images/oma_page_8.png|width=500px]]
 
 
+
+
+Note: If you want to infer the tree for viruses, we recommend to first download a set of proteomes and their CNDA from [NCBI refSeq](https://www.ncbi.nlm.nih.gov/refseq/)for your clade of interest, then use [OMA standalone] (https://omabrowser.org/standalone/) to infer the set of marker genes. For corona virus, you can use [this link](https://corona.omabrowser.org/oma/export_markers) to download marker genes. Once you have the marker genes, you can use the sequencing reads of your samples to infer the species tree all together using read2tree. 
 
 
 
