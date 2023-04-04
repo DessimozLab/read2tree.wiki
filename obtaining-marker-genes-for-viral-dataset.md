@@ -15,26 +15,71 @@ However, when you are working with other viral datasets and want to infer phylog
 
 First we need to download a set of proteomes and their CNDA from [NCBI refSeq](https://www.ncbi.nlm.nih.gov/refseq/) for your clade of interest.
 
-As an example, we consider three reference species: Bovine orthopneumovirus, Murine orthopneumovirus and Human orthopneumovirus. 
+As an example, consider you want to study Human orthopneumovirus and we include two outgroup reference species: Murine orthopneumovirus and Bovine orthopneumovirus. 
+
 
 ```
+mkdir data; cd data
 wget https://ftp.ncbi.nlm.nih.gov/genomes/genbank/viral/Murine_orthopneumovirus/all_assembly_versions/GCA_000857565.1_ViralProj15251/GCA_000857565.1_ViralProj15251_cds_from_genomic.fna.gz
 wget https://ftp.ncbi.nlm.nih.gov/genomes/genbank/viral/Murine_orthopneumovirus/all_assembly_versions/GCA_000857565.1_ViralProj15251/GCA_000857565.1_ViralProj15251_translated_cds.faa.gz
 wget https://ftp.ncbi.nlm.nih.gov/genomes/genbank/viral/Human_orthopneumovirus/all_assembly_versions/GCA_003266525.1_ASM326652v1/GCA_003266525.1_ASM326652v1_cds_from_genomic.fna.gz
 wget https://ftp.ncbi.nlm.nih.gov/genomes/genbank/viral/Human_orthopneumovirus/all_assembly_versions/GCA_003266525.1_ASM326652v1/GCA_003266525.1_ASM326652v1_translated_cds.faa.gz
 wget  https://ftp.ncbi.nlm.nih.gov/genomes/genbank/viral/Bovine_orthopneumovirus/all_assembly_versions/GCA_000849305.1_ViralProj14697/GCA_000849305.1_ViralProj14697_cds_from_genomic.fna.gz
 wget https://ftp.ncbi.nlm.nih.gov/genomes/genbank/viral/Bovine_orthopneumovirus/all_assembly_versions/GCA_000849305.1_ViralProj14697/GCA_000849305.1_ViralProj14697_translated_cds.faa.gz
+
+
+gunzip -k *a.gz
 ```
 
-###  Step 1) Infer orthologous groups (gene markers) using OMA standalone.
+###  Step 2) cleaning up the record name of each sequence
+
+
+
+###  Step 3) Infer orthologous groups (gene markers) using OMA standalone.
 You can follow the description [here](https://omabrowser.org/standalone/). But in a nutshell:
 
 ```
+wget https://omabrowser.org/standalone/OMA.2.5.0.tgz
+tar xvzf OMA.2.5.0.tgz
+OMA=/PATH/TO/OMA.2.5.0/bin/oma
+
+mkdir myWorkingDir; cd myWorkingDir
+mkdir DB
+```
+You could also add the bin folder to your path in `~/.bashrc`.
+We need to change the extension of downloaded proteomesfrom `.faa` to `.fa` 
 
 ```
+for i in $(ls ../data/*.faa ); do cp  ../data/$i DB/`basename $i .faa`.fa ; done
 
+ls DB/
 
- then use [OMA standalone] (https://omabrowser.org/standalone/) to infer the set of marker genes. 
+GCA_000849305.1_ViralProj14697_translated_cds.fa  GCA_003266525.1_ASM326652v1_translated_cds.fa
+GCA_000857565.1_ViralProj15251_translated_cds.fa
+```
+
+To make sure OMA is working properly, you can run following which prints the OMA help.
+```
+${OMA} -h
+```
+Now we need to first create the OMA parameter file
+```
+${OMA} -p
+```
+which creates a file named ` parameters.drw`.  Now edit this file and put the specie names (first part of the file) in bracket of line 164 similar to the following.
+```
+OutgroupSpecies := ['GCA_000857565','GCA_000849305'];
+```
+Now run OMA in the folder that includes `DB  parameters.drw`.
+```
+${OMA}
+```
+Then we will have OGs in `ls Output/OrthologousGroupsFasta/`
+```
+$ ls Output/OrthologousGroupsFasta/
+OG10.fa  OG1.fa  OG2.fa  OG3.fa  OG4.fa  OG5.fa  OG6.fa  OG7.fa  OG8.fa  OG9.fa
+```
+
 
 
 
