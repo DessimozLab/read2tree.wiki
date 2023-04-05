@@ -32,7 +32,7 @@ gunzip -k *a.gz
 
 ###  Step 2) cleaning up the record name of each sequence
 
-Here we use a python code (available in our github repo `read2tree/archive/scripts/clean_fasta_cdna_cds.py`.) to clean the downloaded fasta files:
+Here we use a python code (available in our github repo `read2tree/archive/scripts/clean_fasta_cdna_cds.py`) to clean the downloaded fasta files:
 
 
 ```
