@@ -12,7 +12,6 @@ However, when you are working with other viral datasets and want to infer phylog
 
 ###  Step 1) Downloading the proteomes/cDNA of references.
 
-
 First we need to download a set of proteomes and their CNDA from [NCBI refSeq](https://www.ncbi.nlm.nih.gov/refseq/) for your clade of interest.
 
 As an example, consider you want to study Human orthopneumovirus and we include two outgroup reference species: Murine orthopneumovirus and Bovine orthopneumovirus. We found the link to their CDS and cDNA from [NCBI](https://ftp.ncbi.nlm.nih.gov/genomes/genbank/viral/Murine_orthopneumovirus/). We can download them using the following
@@ -33,13 +32,16 @@ gunzip -k *a.gz
 
 ###  Step 2) cleaning up the record name of each sequence
 
-The fasta records contain `[ value ]` which should be removed. Besides, we expect to have a five letter code for each species name as fasta file names and also the beginning of each fasta record. Considering the format of each fasta record for translated_cds and  ` lcl|AF092942.1_cds_AAC96301.1_1` and  `lcl|AF092942.1_prot_AAC96301.1_1`, we run the following using the python code in our github repo  `read2tree/archive/scripts/clean_fasta_cdna_cds.py`.
+Here we use a python code (available in our github repo `read2tree/archive/scripts/clean_fasta_cdna_cds.py`.) to clean the downloaded fasta files:
+
 
 ```
 cd ..
 mkdir DB
 python clean_fasta_cdna_cds.py data DB data/all_cdna_out.fa 
 ```
+The reason to do so is that the fasta records contain `[ value ]` and under score `_` which should be removed. Besides, we expect to have a five-letter code for each species name in fasta file names and also the beginning of each fasta record. Each fasta record for cds and translated_cds are in the format of  ` lcl|AF092942.1_cds_AAC96301.1_1` and  `lcl|AF092942.1_prot_AAC96301.1_1`. 
+
 You could also add the name of file (a tab separated text) for conversion between cds file name and five letter code as the last argument of the previous python run. But it is not necessary.
 When no five-letter code file  is mentioned, it creates such file in data folder
 ```
