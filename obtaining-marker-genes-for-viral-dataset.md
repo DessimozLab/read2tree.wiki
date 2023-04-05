@@ -34,12 +34,12 @@ gunzip -k *a.gz
 
 ###  Step 2) cleaning up the record name of each sequence
 
-The fasta records contain `[ value ]` which should be removed. Beside, we expect to see a five letter code for each species name as fasta file names and also the beginning of each fasta record. Consider the  
+The fasta records contain `[ value ]` which should be removed. Besides, we expect to have a five letter code for each species name as fasta file names and also the beginning of each fasta record. Considering the format of each fasta record for translated_cds and  ` lcl|AF092942.1_cds_AAC96301.1_1` and  `lcl|AF092942.1_prot_AAC96301.1_1`, we run the following   
 
 ```
 cd ..
 mkdir DB
-python clean_cdna_cds.py data DB data/all_cdna_out.fa 
+python clean_fasta_cdna_cds.py data DB data/all_cdna_out.fa 
 ```
 You could also add the name of file (a tab separated text) for conversion between cds file name and five letter code as the last argument of the previous python run. But it is not necessary.
 When no five-letter code file  is mentioned, it creates such file in data folder
@@ -83,6 +83,7 @@ ${OMA}
 ```
 Then we will have OGs in `ls myWorkingDir/Output/OrthologousGroupsFasta/`
 ```
+$ cd ..
 $ ls  myWorkingDir/Output/OrthologousGroupsFasta/
 OG10.fa  OG1.fa  OG2.fa  OG3.fa  OG4.fa  OG5.fa  OG6.fa  OG7.fa  OG8.fa  OG9.fa
 ```
