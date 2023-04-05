@@ -96,3 +96,4 @@ Now you can run the first step of read2tree
 read2tree  --standalone_path  myWorkingDir/Output/OrthologousGroupsFasta/  --output_path r2t_output --reference --dna_reference  data/all_cdna_out.fa  
 
 ```
+Perfect! You are ready to use read2tree with your sequencing reads!
