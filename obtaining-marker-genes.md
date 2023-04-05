@@ -70,7 +70,7 @@ Step 5. Finally, after waiting for few mins/hours (depending how large is your s
 
 
 
-Note: If you want to infer the tree for viruses, we recommend to first download a set of proteomes and their CNDA from [NCBI refSeq](https://www.ncbi.nlm.nih.gov/refseq/)for your clade of interest, then use [OMA standalone] (https://omabrowser.org/standalone/) to infer the set of marker genes. For corona virus, you can use [this link](https://corona.omabrowser.org/oma/export_markers) to download marker genes. Once you have the marker genes, you can use the sequencing reads of your samples to infer the species tree all together using read2tree. 
+Note: If you want to infer the tree for viruses, check [this instruction](https://github.com/DessimozLab/read2tree/wiki/obtaining-marker-genes-for-viral-dataset). In summary, we recommend to first download a set of proteomes and their CNDA from [NCBI refSeq](https://www.ncbi.nlm.nih.gov/refseq/) for your clade of interest, then use [OMA standalone] (https://omabrowser.org/standalone/) to infer the set of marker genes. For corona virus, you can use [this link](https://corona.omabrowser.org/oma/export_markers) to download marker genes. Once you have the marker genes, you can use the sequencing reads of your samples to infer the species tree all together using read2tree. 
 
 
 
