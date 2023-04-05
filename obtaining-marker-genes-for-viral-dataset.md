@@ -34,7 +34,7 @@ gunzip -k *a.gz
 
 ###  Step 2) cleaning up the record name of each sequence
 
-The fasta records contain `[ value ]` which should be removed. Besides, we expect to have a five letter code for each species name as fasta file names and also the beginning of each fasta record. Considering the format of each fasta record for translated_cds and  ` lcl|AF092942.1_cds_AAC96301.1_1` and  `lcl|AF092942.1_prot_AAC96301.1_1`, we run the following   
+The fasta records contain `[ value ]` which should be removed. Besides, we expect to have a five letter code for each species name as fasta file names and also the beginning of each fasta record. Considering the format of each fasta record for translated_cds and  ` lcl|AF092942.1_cds_AAC96301.1_1` and  `lcl|AF092942.1_prot_AAC96301.1_1`, we run the following using the python code in our github repo  `read2tree/archive/scripts/clean_fasta_cdna_cds.py`.
 
 ```
 cd ..
