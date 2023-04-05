@@ -42,8 +42,7 @@ python clean_fasta_cdna_cds.py data DB data/all_cdna_out.fa
 ```
 The reason to do so is that the fasta records contain `[ value ]` and under score `_` which should be removed. Besides, we expect to have a five-letter code for each species name in fasta file names and also the beginning of each fasta record. Each fasta record for cds and translated_cds are in the format of  ` lcl|AF092942.1_cds_AAC96301.1_1` and  `lcl|AF092942.1_prot_AAC96301.1_1`. 
 
-You could also add the name of file (a tab separated text) for conversion between cds file name and five letter code as the last argument of the previous python run. But it is not necessary.
-When no five-letter code file  is mentioned, it creates such file in data folder
+The python code create a tsv file showing the new five-letter code assigned to each species.
 ```
 $ cat ../data/five_letter_species.tsv 
 GCA_003266525.1_ASM326652v1_translated_cds	66525
@@ -51,9 +50,12 @@ GCA_000857565.1_ViralProj15251_translated_cds	57565
 GCA_000849305.1_ViralProj14697_translated_cds	49305
 ```
 
+Alternatively when you want to define the five-letter code yourself, you could provide such file as input of `clean_fasta_cdna_cds.py` as the last argument. When no five-letter code file  is mentioned, it creates such file in data folder.
 
-###  Step 3) Infer orthologous groups (gene markers) using OMA standalone.
-You can follow the description [here](https://omabrowser.org/standalone/). But in a nutshell:
+
+###  Step 3) Inferring orthologous groups (gene markers) using OMA standalone.
+
+To infer the orthologous groups  we use OMA standalone package. You can follow the description [here](https://omabrowser.org/standalone/). But in a nutshell:
 
 ```
 wget https://omabrowser.org/standalone/OMA.2.5.0.tgz
