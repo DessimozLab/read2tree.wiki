@@ -101,7 +101,5 @@ read2tree  --standalone_path  marker_genes  --output_path output --reference --d
 Perfect! You are ready to use read2tree with your sequencing reads!
 
 ```
-read2tree --standalone_path marker_genes/ --output_path output  --reads sample_1.fastq 
-read2tree --standalone_path marker_genes/ --output_path output --merge_all_mappings --tree
-
+read2tree --standalone_path marker_genes/ --output_path output  --reads sample_1.fastq --tree
 ```
