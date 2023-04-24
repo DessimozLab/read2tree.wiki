@@ -93,7 +93,15 @@ OG10.fa  OG1.fa  OG2.fa  OG3.fa  OG4.fa  OG5.fa  OG6.fa  OG7.fa  OG8.fa  OG9.fa
 
 Now you can run the first step of read2tree
 ```
-read2tree  --standalone_path  myWorkingDir/Output/OrthologousGroupsFasta/  --output_path r2t_output --reference --dna_reference  data/all_cdna_out.fa  
+cp -r  myWorkingDir/Output/OrthologousGroupsFasta marker_genes 
+
+read2tree  --standalone_path  marker_genes  --output_path output --reference --dna_reference  data/all_cdna_out.fa  
 
 ```
 Perfect! You are ready to use read2tree with your sequencing reads!
+
+```
+read2tree --standalone_path marker_genes/ --output_path output  --reads sample_1.fastq 
+read2tree --standalone_path marker_genes/ --output_path output --merge_all_mappings --tree
+
+```
