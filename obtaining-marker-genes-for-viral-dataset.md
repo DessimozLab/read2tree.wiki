@@ -5,7 +5,12 @@
 The benefit of using read2tree is that you don't need to do genome assembly and gene annotation for your samples, as we only need their sequencing reads.  However, we need the marker genes of related species as the second input of read2tree. 
 
 
-For eukaryotes and prokaryotes, such input is available on OMA browser, check this [instruction](https://github.com/DessimozLab/read2tree/wiki/obtaining-marker-genes). If you are working with corona virus, you can easily use [this resource](https://corona.omabrowser.org/oma/export_markers) based on [this instruction](https://github.com/DessimozLab/read2tree/wiki/obtaining-marker-genes).
+For eukaryotes and prokaryotes, such input is available on OMA browser, check this [instruction](https://github.com/DessimozLab/read2tree/wiki/obtaining-marker-genes). 
+
+
+If you are working with corona virus, you can use [this link](https://corona.omabrowser.org/oma/export_markers) to download marker genes in addition to downloading the cdna fasta file (1MB) [from here](https://corona.omabrowser.org/All/viruses.cdna.fa.gz) and unzip it. Once you have the marker genes as proteome and cnda, you can use the sequencing reads of your samples to infer the species tree all together using read2tree using the argument `--standalone_path marker_genes --dna_reference  viruses.cdna.fa` . 
+
+
 
 However, when you are working with other viral datasets and want to infer phylogeny using the sequencing reads of your samples, you need some closely related strains/species as reference gene markers. Here we describe how to do so:
 
