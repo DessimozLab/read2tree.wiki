@@ -45,7 +45,7 @@ Step 3. Then click on the internal node or leaves of the tree of life, and selec
 &nbsp;
 
 
-Step 4. Now on the right side, we can set the value of `Minimum fraction of covered species` to 0.8 and `Maximum nr of markers` to -1. 
+Step 4. Now on the right side, we can set the value of `Minimum fraction of covered species` to 0.8 and `Maximum nr of markers` to 500 (for studying a small clade 100 is probably be enough). However, if you are limited by computation, you can set this to -1 to prepare all the possible OGs.
 
 &nbsp;
 
