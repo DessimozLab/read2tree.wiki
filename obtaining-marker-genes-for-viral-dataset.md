@@ -99,7 +99,11 @@ OG10.fa  OG1.fa  OG2.fa  OG3.fa  OG4.fa  OG5.fa  OG6.fa  OG7.fa  OG8.fa  OG9.fa
 Now you can run the first step of read2tree
 ```
 cp -r  myWorkingDir/Output/OrthologousGroupsFasta marker_genes 
+```
+In real case, there might be tens of thousands gene markers. Instead of copying all of them, you can select top 100-500 OGs, simply based on their file size as a rough measure of species completeness. 
 
+Then you can run read2tree to parse the gene markers. 
+```
 read2tree  --standalone_path  marker_genes  --output_path output --reference --dna_reference  data/all_cdna_out.fa  
 
 ```
