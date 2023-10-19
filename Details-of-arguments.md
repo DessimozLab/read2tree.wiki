@@ -64,7 +64,7 @@ optional arguments:
                         column.
   --dna_reference DNA_REFERENCE
                         [Default is None] Reference file that contains
-                        nucleotide sequences (fasta, hdf5). If not given it
+                        nucleotide sequences (fasta, hdf5) with `.fa` extension. If not given it
                         will usethe RESTapi and retrieve sequences from
                         http://omabrowser.org directly. NOTE: internet
                         connection required!
