@@ -23,7 +23,7 @@ As an example, consider you want to study Human orthopneumovirus and we include 
 
 
 ```
-mkdir data; cd data
+mkdir input_faa_fna; cd input_faa_fna
 wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/857/565/GCA_000857565.1_ViralProj15251/GCA_000857565.1_ViralProj15251_cds_from_genomic.fna.gz
 wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/857/565/GCA_000857565.1_ViralProj15251/GCA_000857565.1_ViralProj15251_translated_cds.faa.gz
 
@@ -47,9 +47,9 @@ Here we use a python code (available in our github repo `read2tree/archive/scrip
 ```
 cd ..
 mkdir DB
-python clean_fasta_cdna_cds.py data DB data/all_cdna_out.fa 
+python clean_fasta_cdna_cds.py input_faa_fna DB input_faa_fna/all_cdna_out.fa 
 ```
-`data` include all the fna and faa files.  The `DB` folder is an empty folder which is the output. `data/all_cdna_out.fa` is another output containing all the genomic sequences. 
+`data` include all the fna and faa files.  The `DB` folder is an empty folder which is the output. `input_faa_fna/all_cdna_out.fa` is another output containing all the genomic sequences. 
 
 The reason to run this code is that the fasta records contain `[ value ]` and under score `_` which should be removed. Besides, we expect to have a five-letter code for each species name in fasta file names and also the beginning of each fasta record. Each fasta record for cds and translated_cds are in the format of  ` lcl|AF092942.1_cds_AAC96301.1_1` and  `lcl|AF092942.1_prot_AAC96301.1_1`. 
 
@@ -58,19 +58,19 @@ The output log should be like this
 there are  3 faa  files, and the first file has  x sequences in it.
 there are  3 fna  files, and the first file has  x sequences in it.
 Edited protein records are written to the folder DB/
-Edited cdna records are written to the file data/all_cdna_out.fa
+Edited cdna records are written to the file input_faa_fna/all_cdna_out.fa
 ```
 
 
 The python code create a tsv file showing the new five-letter code assigned to each species.
 ```
-$ cat ../data/five_letter_species.tsv 
+$ cat ../input_faa_fna/five_letter_species.tsv 
 GCA_003266525.1_ASM326652v1_translated_cds	66525
 GCA_000857565.1_ViralProj15251_translated_cds	57565
 GCA_000849305.1_ViralProj14697_translated_cds	49305
 ```
 
-Alternatively when you want to define the five-letter code yourself, you could provide such file as input of `clean_fasta_cdna_cds.py` as the last argument. When no five-letter code file  is mentioned, it creates such file in data folder.
+Alternatively when you want to define the five-letter code yourself, you could provide such file as input of `clean_fasta_cdna_cds.py` as the last argument. When no five-letter code file  is mentioned, it creates such file in `input_faa_fna` folder.
 
 
 ###  Step 3) Inferring orthologous groups (gene markers) using OMA standalone.
@@ -119,7 +119,7 @@ In real case, there might be tens of thousands gene markers. Instead of copying 
 
 Then you can run read2tree to parse the gene markers. 
 ```
-read2tree  --standalone_path  marker_genes  --output_path output --reference --dna_reference  data/all_cdna_out.fa  
+read2tree  --standalone_path  marker_genes  --output_path output --reference --dna_reference  input_faa_fna/all_cdna_out.fa  
 
 ```
 Perfect! You are ready to use read2tree with your sequencing reads!
