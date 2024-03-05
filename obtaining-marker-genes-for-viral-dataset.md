@@ -19,17 +19,21 @@ However, when you are working with other viral datasets and want to infer phylog
 
 First we need to download a set of proteomes and their CNDA from [NCBI refSeq](https://www.ncbi.nlm.nih.gov/refseq/) for your clade of interest.
 
-As an example, consider you want to study Human orthopneumovirus and we include two outgroup reference species: Murine orthopneumovirus and Bovine orthopneumovirus. We found the link to their CDS and cDNA from [NCBI](https://ftp.ncbi.nlm.nih.gov/genomes/genbank/viral/Murine_orthopneumovirus/). We can download them using the following
+As an example, consider you want to study Human orthopneumovirus and we include two outgroup reference species: Murine orthopneumovirus and Bovine orthopneumovirus. We found the link to their CDS and cDNA from NCBI. We can download them using the following
 
 
 ```
 mkdir data; cd data
-wget https://ftp.ncbi.nlm.nih.gov/genomes/genbank/viral/Murine_orthopneumovirus/all_assembly_versions/GCA_000857565.1_ViralProj15251/GCA_000857565.1_ViralProj15251_cds_from_genomic.fna.gz
-wget https://ftp.ncbi.nlm.nih.gov/genomes/genbank/viral/Murine_orthopneumovirus/all_assembly_versions/GCA_000857565.1_ViralProj15251/GCA_000857565.1_ViralProj15251_translated_cds.faa.gz
-wget https://ftp.ncbi.nlm.nih.gov/genomes/genbank/viral/Human_orthopneumovirus/all_assembly_versions/GCA_003266525.1_ASM326652v1/GCA_003266525.1_ASM326652v1_cds_from_genomic.fna.gz
-wget https://ftp.ncbi.nlm.nih.gov/genomes/genbank/viral/Human_orthopneumovirus/all_assembly_versions/GCA_003266525.1_ASM326652v1/GCA_003266525.1_ASM326652v1_translated_cds.faa.gz
-wget  https://ftp.ncbi.nlm.nih.gov/genomes/genbank/viral/Bovine_orthopneumovirus/all_assembly_versions/GCA_000849305.1_ViralProj14697/GCA_000849305.1_ViralProj14697_cds_from_genomic.fna.gz
-wget https://ftp.ncbi.nlm.nih.gov/genomes/genbank/viral/Bovine_orthopneumovirus/all_assembly_versions/GCA_000849305.1_ViralProj14697/GCA_000849305.1_ViralProj14697_translated_cds.faa.gz
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/857/565/GCA_000857565.1_ViralProj15251/GCA_000857565.1_ViralProj15251_cds_from_genomic.fna.gz
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/857/565/GCA_000857565.1_ViralProj15251/GCA_000857565.1_ViralProj15251_translated_cds.faa.gz
+
+
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/266/525/GCA_003266525.1_ASM326652v1/GCA_003266525.1_ASM326652v1_cds_from_genomic.fna.gz
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/266/525GCA_003266525.1_ASM326652v1/GCA_003266525.1_ASM326652v1_translated_cds.faa.gz
+
+
+wget  https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/849/305/GCA_000849305.1_ViralProj14697/GCA_000849305.1_ViralProj14697_cds_from_genomic.fna.gz
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/849/305/GCA_000849305.1_ViralProj14697/GCA_000849305.1_ViralProj14697_translated_cds.faa.gz
 
 
 gunzip -k *a.gz
