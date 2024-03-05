@@ -167,7 +167,12 @@ cp -r  myWorkingDir/Output/OrthologousGroupsFasta marker_genes
 ```
 In real case, there might be tens of thousands gene markers. Instead of copying all of them, you can select top 100-500 OGs, simply based on their file size as a rough measure of species completeness. 
 
-Then you can run read2tree to parse the gene markers. 
+
+
+Now we have these `marker_genes` a folder of `.fa` files and their cdna together `input_faa_fna/all_cdna_out.fa`.
+
+Then, you can run read2tree to parse the gene markers. 
+
 ```
 read2tree  --standalone_path  marker_genes  --output_path output --reference --dna_reference  input_faa_fna/all_cdna_out.fa  
 
