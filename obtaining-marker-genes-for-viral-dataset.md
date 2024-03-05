@@ -65,9 +65,9 @@ Edited cdna records are written to the file input_faa_fna/all_cdna_out.fa
 The python code create a tsv file showing the new five-letter code assigned to each species.
 ```
 $ cat ../input_faa_fna/five_letter_species.tsv 
-GCA_003266525.1_ASM326652v1_translated_cds	66525
-GCA_000857565.1_ViralProj15251_translated_cds	57565
-GCA_000849305.1_ViralProj14697_translated_cds	49305
+GCA_003266525.1_ASM326652v1_translated_cds	s0000
+GCA_000857565.1_ViralProj15251_translated_cds	s0001
+GCA_000849305.1_ViralProj14697_translated_cds	s0002
 ```
 
 Alternatively when you want to define the five-letter code yourself, you could provide such file as input of `clean_fasta_cdna_cds.py` as the last argument. When no five-letter code file  is mentioned, it creates such file in `input_faa_fna` folder.
