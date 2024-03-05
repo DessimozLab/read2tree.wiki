@@ -45,7 +45,18 @@ cd ..
 mkdir DB
 python clean_fasta_cdna_cds.py data DB data/all_cdna_out.fa 
 ```
-The reason to do so is that the fasta records contain `[ value ]` and under score `_` which should be removed. Besides, we expect to have a five-letter code for each species name in fasta file names and also the beginning of each fasta record. Each fasta record for cds and translated_cds are in the format of  ` lcl|AF092942.1_cds_AAC96301.1_1` and  `lcl|AF092942.1_prot_AAC96301.1_1`. 
+`data` include all the fna and faa files.  The `DB` folder is an empty folder which is the output. `data/all_cdna_out.fa` is another output containing all the genomic sequences. 
+
+The reason to run this code is that the fasta records contain `[ value ]` and under score `_` which should be removed. Besides, we expect to have a five-letter code for each species name in fasta file names and also the beginning of each fasta record. Each fasta record for cds and translated_cds are in the format of  ` lcl|AF092942.1_cds_AAC96301.1_1` and  `lcl|AF092942.1_prot_AAC96301.1_1`. 
+
+The output log should be like this
+```
+there are  3 faa  files, and the first file has  x sequences in it.
+there are  3 fna  files, and the first file has  x sequences in it.
+Edited protein records are written to the folder DB/
+Edited cdna records are written to the file data/all_cdna_out.fa
+```
+
 
 The python code create a tsv file showing the new five-letter code assigned to each species.
 ```
