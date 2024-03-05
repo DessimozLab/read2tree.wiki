@@ -98,7 +98,7 @@ ${OMA} -p
 ```
 which creates a file named ` parameters.drw`.  Now edit this file and put the specie names (five letter code) in bracket of line 164 similar to the following.
 ```
-OutgroupSpecies := ['57565','49305'];
+OutgroupSpecies := ['s0000'];
 ```
 Now run OMA in the folder that includes `DB  parameters.drw`.
 ```
