@@ -120,10 +120,19 @@ Now we need to first create the OMA parameter file
 ```
 ${OMA} -p
 ```
-which creates a file named ` parameters.drw`.  Now edit this file and put the specie names (five letter code) in bracket of line 164 similar to the following.
+which creates a file named ` parameters.drw`.  Now edit this file and uncomment the line 19-132 and 167  (remove # in the beginning of the lines)
 ```
-OutgroupSpecies := ['s0000'];
+
+WriteOutput_HOGFasta := false;
+WriteOutput_Paralogs := false; 
+WriteOutput_PhyleticProfileHOG := false;
+WriteOutput_PhyleticProfileOG := false;
+
+OutgroupSpecies := 'none';
 ```
+
+
+
 Now run OMA in the folder that includes `DB  parameters.drw`.
 ```
 ${OMA}
