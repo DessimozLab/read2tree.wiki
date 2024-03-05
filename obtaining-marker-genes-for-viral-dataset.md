@@ -39,6 +39,8 @@ wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/849/305/GCA_000849305.1_Vi
 gunzip -k *a.gz
 ```
 
+
+
 ###  Step 2) cleaning up the record name of each sequence
 
 Here we use a python code (available in our github repo `read2tree/archive/scripts/clean_fasta_cdna_cds.py`) to clean the downloaded fasta files:
@@ -72,6 +74,28 @@ GCA_000849305.1_ViralProj14697_translated_cds	s0002
 
 Alternatively when you want to define the five-letter code yourself, you could provide such file as input of `clean_fasta_cdna_cds.py` as the last argument. When no five-letter code file  is mentioned, it creates such file in `input_faa_fna` folder.
 
+
+
+See here what is inside files:
+
+``` 
+$ head -n 2 GCA_000849305.1_ViralProj14697_cds_from_genomic.fna 
+>lcl|AF092942.1_cds_AAC96301.1_1 [gene=NS1] [protein=nonstructural protein 1] [protein_id=AAC96301.1] [location=99..509] [gbkey=CDS]
+ATGGGCAGTGAAACATTGAGTGTAATTCAAGTCAGATTAAGGAATATATATGATAATGATAAAGTAGCATTGCTTAAAAT
+$ head -n 2 GCA_000849305.1_ViralProj14697_translated_cds.faa 
+>lcl|AF092942.1_prot_AAC96301.1_1 [gene=NS1] [protein=nonstructural protein 1] [protein_id=AAC96301.1] [location=99..509] [gbkey=CDS]
+MGSETLSVIQVRLRNIYDNDKVALLKITCHTNRLILLTHTLAKSVIHTIKLSGIVFIHIITSSDYCPTSDIINSANFTSM
+
+$ head -n2 DB/s0002.fa 
+>s0002|AF092942.1.AAC96301.1.1
+MGSETLSVIQVRLRNIYDNDKVALLKITCHTNRLILLTHTLAKSVIHTIKLSGIVFIHII
+
+$ head -n2 all_cdna_out.fa 
+>s0002|AF092942.1.AAC96301.1.1
+ATGGGCAGTGAAACATTGAGTGTAATTCAAGTCAGATTAAGGAATATATATGATAATGAT
+```
+
+You can see the difference that only the first part of the record ID is kept and `_` or `[` is removed.
 
 ###  Step 3) Inferring orthologous groups (gene markers) using OMA standalone.
 
@@ -110,6 +134,23 @@ $ cd ..
 $ ls  myWorkingDir/Output/OrthologousGroupsFasta/
 OG10.fa  OG1.fa  OG2.fa  OG3.fa  OG4.fa  OG5.fa  OG6.fa  OG7.fa  OG8.fa  OG9.fa
 ```
+
+
+```
+$  head -n 10 myWorkingDir/Output/OrthologousGroupsFasta/OG8.fa
+>s0000|KY674984.1.ARB07898.1.1 [s0000]
+MGCNSLSMIKVRLQNLFDNDEVALLKITCYTDKLILLTNALAKATIHTIKLNGIVFIHVITSSEVCPDNNIVVKSNFTTM
+PILQNGGYIWELIELTHCSQLNGLIDDNCEIKFSKRLSDSVMTDYMNQISDLLGLDLHS
+
+>s0002|AF092942.1.AAC96301.1.1 [s0002]
+MGSETLSVIQVRLRNIYDNDKVALLKITCHTNRLILLTHTLAKSVIHTIKLSGIVFIHIITSSDYCPTSDIINSANFTSM
+PILQNGGYIWELMELTHCFQTNGLIDDNCEITFSKRLSDSELAKYSNQLSTLLGLN
+
+```
+
+
+### Step 4) read2treee
+
 
 Now you can run the first step of read2tree
 ```
