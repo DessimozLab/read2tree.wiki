@@ -29,7 +29,7 @@ wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/857/565/GCA_000857565.1_Vi
 
 
 wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/266/525/GCA_003266525.1_ASM326652v1/GCA_003266525.1_ASM326652v1_cds_from_genomic.fna.gz
-wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/266/525GCA_003266525.1_ASM326652v1/GCA_003266525.1_ASM326652v1_translated_cds.faa.gz
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/266/525/GCA_003266525.1_ASM326652v1/GCA_003266525.1_ASM326652v1_translated_cds.faa.gz
 
 
 wget  https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/849/305/GCA_000849305.1_ViralProj14697/GCA_000849305.1_ViralProj14697_cds_from_genomic.fna.gz
