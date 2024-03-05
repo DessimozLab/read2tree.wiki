@@ -55,8 +55,8 @@ The reason to run this code is that the fasta records contain `[ value ]` and un
 
 The output log should be like this
 ```
-there are  3 faa  files, and the first file has  x sequences in it.
-there are  3 fna  files, and the first file has  x sequences in it.
+there are 3 faa files, and the first file has 11 sequences in it.
+there are 3 fna files, and the first file has 11 sequences in it.
 Edited protein records are written to the folder DB/
 Edited cdna records are written to the file input_faa_fna/all_cdna_out.fa
 ```
