@@ -17,7 +17,18 @@ However, when you are working with other viral datasets and want to infer phylog
 
 ###  Step 1) Downloading the proteomes/cDNA of references.
 
-First we need to download a set of proteomes and their CNDA from [NCBI refSeq](https://www.ncbi.nlm.nih.gov/refseq/) for your clade of interest.
+First we need to download a set of proteomes and their CDNA from [NCBI refSeq](https://www.ncbi.nlm.nih.gov/refseq/) for your clade of interest.
+
+
+### important
+**This procedure assume that ** each record in  input fasta files in amino acid and nucleotide (`faa` and `fna`) sequences follow a pattern of 
+```
+>lcl|xx*xxx_cds_xx*xxx
+>lcl|xx*xxx_prot_xx*xxx
+```
+If you have other format, please contact us; we would be happy to make the pipeline more general 
+
+
 
 As an example, consider you want to study Human orthopneumovirus and we include two outgroup reference species: Murine orthopneumovirus and Bovine orthopneumovirus. We found the link to their CDS and cDNA from NCBI. We can download them using the following
 
