@@ -24,16 +24,14 @@ As an example, consider you want to study Human orthopneumovirus and we include 
 
 
 ```
-mkdir myfolder
-cd myfolder
-mkdir input_faa; cd input_faa
-wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/857/565/GCA_000857565.1_ViralProj15251/GCA_000857565.1_ViralProj15251_translated_cds.faa.gz
+mkdir input_fna; cd input_fna
 
-wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/266/525/GCA_003266525.1_ASM326652v1/GCA_003266525.1_ASM326652v1_translated_cds.faa.gz
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/857/565/GCA_000857565.1_ViralProj15251/GCA_000857565.1_ViralProj15251_cds_from_genomic.fna.gz
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/266/525/GCA_003266525.1_ASM326652v1/GCA_003266525.1_ASM326652v1_cds_from_genomic.fna.gz
+wget  https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/849/305/GCA_000849305.1_ViralProj14697/GCA_000849305.1_ViralProj14697_cds_from_genomic.fna.gz
 
-wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/849/305/GCA_000849305.1_ViralProj14697/GCA_000849305.1_ViralProj14697_translated_cds.faa.gz
+gunzip -k *.gz
 
-gunzip -k *a.gz
 ```
 
 
@@ -41,63 +39,84 @@ gunzip -k *a.gz
 
 Here we use a python code (available in our github repo `read2tree/archive/scripts/clean_fasta_cdna_cds.py`) to clean the downloaded fasta files. It also generates the amino-acid sequences using biopython. 
 
-We expect that the file extension of fasta files in `input_faa` is `faa`.
+We expect that the file extension of fasta files in `input_fna` is `fna`. 
+
+
 
 ```
+cd ..
 # we are now in myfolder 
-
-python clean_fasta_cdna_cds.py input_faa 
+python clean_fasta_cdna_cds.py input_fna 
 ```
 
 
 The output will be :
-
-
-`data` include all the fna and faa files.  The `DB` folder is an empty folder which is the output. `input_faa_fna/all_cdna_out.fa` is another output containing all the genomic sequences. 
-
-The reason to run this code is that the fasta records contain `[ value ]` and under score `_` which should be removed. Besides, we expect to have a five-letter code for each species name in fasta file names and also the beginning of each fasta record. Each fasta record for cds and translated_cds are in the format of  ` lcl|AF092942.1_cds_AAC96301.1_1` and  `lcl|AF092942.1_prot_AAC96301.1_1`. 
-
-The output log should be like this
 ```
-there are 3 faa files, and the first file has 11 sequences in it.
-there are 3 fna files, and the first file has 11 sequences in it.
-Edited protein records are written to the folder DB/
-Edited cdna records are written to the file input_faa_fna/all_cdna_out.fa
+$ python clean_fasta_cdna_cds.py input_fna 
+we are not reading the file input_fna/GCA_003266525.1_ASM326652v1_cds_from_genomic.fna.gz since extension is not faa.
+we are not reading the file input_fna/GCA_000857565.1_ViralProj15251_cds_from_genomic.fna.gz since extension is not faa.
+we are not reading the file input_fna/GCA_000849305.1_ViralProj14697_cds_from_genomic.fna.gz since extension is not faa.
+there are  3 fna  files, and the first file has  11 sequences in it.
+the five letter codes for each faa files are written in clean_five_letter_species.tsv
+the clean aa and nuc for s0000 is ready
+the clean aa and nuc for s0001 is ready
+the clean aa and nuc for s0002 is ready
+we wrote 3 faa files in the folder clean_aa and the nucluetide sequences all together in dna_ref.fa
+Now you can use the folder with OMA standalone.
 ```
+
+
+```
+$ ls
+input_fna clean_aa  clean_five_letter_species.tsv  dna_ref.fa 
+$ ls clean_aa
+s0000.fa  s0001.fa  s0002.fa  
+
+```
+
+The folder `clean_aa` is the output including all the faa files.  `dna_ref.fa` is another output containing all the genomic sequences. 
+
+The reason to run this code is that the fasta records contain under score `_` which should be removed. Besides, we expect to have a five-letter code for each species name in fasta file names and also the beginning of each fasta record. So this python code solve these issues.
+
+
 
 
 The python code create a tsv file showing the new five-letter code assigned to each species.
 ```
-$ cat ../input_faa_fna/five_letter_species.tsv 
-GCA_003266525.1_ASM326652v1_translated_cds	s0000
-GCA_000857565.1_ViralProj15251_translated_cds	s0001
-GCA_000849305.1_ViralProj14697_translated_cds	s0002
+$ $ cat clean_five_letter_species.tsv 
+GCA_000849305.1_ViralProj14697_cds_from_genomic.fna	s0000
+GCA_003266525.1_ASM326652v1_cds_from_genomic.fna	s0001
+GCA_000857565.1_ViralProj15251_cds_from_genomic.fna	s0002
 ```
-
-Alternatively when you want to define the five-letter code yourself, you could provide such file as input of `clean_fasta_cdna_cds.py` as the last argument. When no five-letter code file  is mentioned, it creates such file in `input_faa_fna` folder.
-
 
 
 See here what is inside files:
 
 ``` 
-$ head -n 2 GCA_000849305.1_ViralProj14697_cds_from_genomic.fna 
+$ head -n3 clean_aa/s0000.fa 
+>s0000lcl|AF0929421cdsAAC9630111 cleaned for r2t
+MGSETLSVIQVRLRNIYDNDKVALLKITCHTNRLILLTHTLAKSVIHTIKLSGIVFIHII
+TSSDYCPTSDIINSANFTSMPILQNGGYIWELMELTHCFQTNGLIDDNCEITFSKRLSDS
+
+
+$ head -n3 dna_ref.fa 
+>s0000lcl|AF0929421cdsAAC9630111 cleaned for r2t
+ATGGGCAGTGAAACATTGAGTGTAATTCAAGTCAGATTAAGGAATATATATGATAATGAT
+AAAGTAGCATTGCTTAAAATAACATGTCATACCAATAGATTAATACTTCTAACTCACACA
+
+$ wc -l dna_ref.fa 
+737 dna_ref.fa
+
+$ head -n2 input_fna/GCA_000849305.1_ViralProj14697_cds_from_genomic.fna
 >lcl|AF092942.1_cds_AAC96301.1_1 [gene=NS1] [protein=nonstructural protein 1] [protein_id=AAC96301.1] [location=99..509] [gbkey=CDS]
 ATGGGCAGTGAAACATTGAGTGTAATTCAAGTCAGATTAAGGAATATATATGATAATGATAAAGTAGCATTGCTTAAAAT
-$ head -n 2 GCA_000849305.1_ViralProj14697_translated_cds.faa 
->lcl|AF092942.1_prot_AAC96301.1_1 [gene=NS1] [protein=nonstructural protein 1] [protein_id=AAC96301.1] [location=99..509] [gbkey=CDS]
-MGSETLSVIQVRLRNIYDNDKVALLKITCHTNRLILLTHTLAKSVIHTIKLSGIVFIHIITSSDYCPTSDIINSANFTSM
-
-$ head -n2 DB/s0002.fa 
->s0002|AF092942.1.AAC96301.1.1
-MGSETLSVIQVRLRNIYDNDKVALLKITCHTNRLILLTHTLAKSVIHTIKLSGIVFIHII
-
-$ head -n2 all_cdna_out.fa 
->s0002|AF092942.1.AAC96301.1.1
-ATGGGCAGTGAAACATTGAGTGTAATTCAAGTCAGATTAAGGAATATATATGATAATGAT
 ```
 
 You can see the difference that only the first part of the record ID is kept and `_` or `[` is removed.
+
+
+
+
 
 ###  Step 3) Inferring orthologous groups (gene markers) using OMA standalone.
 
@@ -108,8 +127,11 @@ wget https://omabrowser.org/standalone/OMA.2.5.0.tgz
 tar xvzf OMA.2.5.0.tgz
 OMA=/PATH/TO/OMA.2.5.0/bin/oma
 
-mkdir myWorkingDir; cd myWorkingDir
-mv ../DB . 
+mkdir omaWorkingDir; cd omaWorkingDir
+cp -r  ../clean_aa DB 
+ $ ls DB/
+s0000.fa  s0001.fa  s0002.fa
+
 ```
 You could also add the bin folder to your path in `~/.bashrc`.
 
@@ -139,25 +161,18 @@ Now run OMA in the folder that includes `DB  parameters.drw`.
 ```
 ${OMA}
 ```
-Then we will have OGs in `ls myWorkingDir/Output/OrthologousGroupsFasta/`
+Then we will have OGs in `ls omaWorkingDir/Output/OrthologousGroupsFasta/`
 ```
 $ cd ..
-$ ls  myWorkingDir/Output/OrthologousGroupsFasta/
+$ ls  omaWorkingDir/Output/OrthologousGroupsFasta/
 OG10.fa  OG1.fa  OG2.fa  OG3.fa  OG4.fa  OG5.fa  OG6.fa  OG7.fa  OG8.fa  OG9.fa
-```
 
-
-```
-$  head -n 10 myWorkingDir/Output/OrthologousGroupsFasta/OG8.fa
->s0000|KY674984.1.ARB07898.1.1 [s0000]
-MGCNSLSMIKVRLQNLFDNDEVALLKITCYTDKLILLTNALAKATIHTIKLNGIVFIHVITSSEVCPDNNIVVKSNFTTM
-PILQNGGYIWELIELTHCSQLNGLIDDNCEIKFSKRLSDSVMTDYMNQISDLLGLDLHS
-
->s0002|AF092942.1.AAC96301.1.1 [s0002]
+$ head -n2 omaWorkingDir/Output/OrthologousGroupsFasta/OG8.fa
+>s0000lcl|AF0929421cdsAAC9630111 cleaned for r2t [s0000]
 MGSETLSVIQVRLRNIYDNDKVALLKITCHTNRLILLTHTLAKSVIHTIKLSGIVFIHIITSSDYCPTSDIINSANFTSM
-PILQNGGYIWELMELTHCFQTNGLIDDNCEITFSKRLSDSELAKYSNQLSTLLGLN
-
 ```
+As you can see OMAstandalone automatically add the species name to each record `[s0000]`.
+
 
 
 ### Step 4) read2treee
@@ -165,22 +180,30 @@ PILQNGGYIWELMELTHCFQTNGLIDDNCEITFSKRLSDSELAKYSNQLSTLLGLN
 
 Now you can run the first step of read2tree
 ```
-cp -r  myWorkingDir/Output/OrthologousGroupsFasta marker_genes 
+mkdir r2tWorkingDir; cd r2tWorkingDir
+cp -r  ../omaWorkingDir/Output/OrthologousGroupsFasta marker_genes 
+cp ../dna_ref.fa  .
 ```
 In real case, there might be tens of thousands gene markers. Instead of copying all of them, you can select top 100-500 OGs, simply based on their file size as a rough measure of species completeness. 
 
 
 
-Now we have these `marker_genes` a folder of `.fa` files and their cdna together `input_faa_fna/all_cdna_out.fa`.
+Now we have these `marker_genes` a folder of `.fa` files and their cdna together `dna_ref.fa`.
 
 Then, you can run read2tree to parse the gene markers. 
 
 ```
-read2tree  --standalone_path  marker_genes  --output_path output --reference --dna_reference  input_faa_fna/all_cdna_out.fa  
+read2tree  --standalone_path  marker_genes  --output_path output --reference --dna_reference  dna_ref.fa   
 
 ```
-Perfect! You are ready to use read2tree with your sequencing reads!
+Perfect! You are ready to use read2tree with your sequencing reads e.g. `sample_1.fastq`!
 
 ```
-read2tree --standalone_path marker_genes/ --output_path output  --reads sample_1.fastq --tree --dna_reference  input_faa_fna/all_cdna_out.fa
+read2tree --standalone_path marker_genes/ --output_path output  --reads sample_1.fastq --tree --dna_reference  dna_ref.fa   
 ```
+
+
+
+
+
+todo in the code: id_old = str(record.id).replace("_","").replace(".","").replace("[","").replace("]","")
