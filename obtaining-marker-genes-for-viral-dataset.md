@@ -50,6 +50,14 @@ wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/849/305/GCA_000849305.1_Vi
 gunzip -k *a.gz
 ```
 
+Instead of downloading both fna and faa, you could download only the fna files and use the following:
+
+```
+input="${accession}_cds.fna"
+output="${accession}_cds.faa"
+python read2tree/archive/scripts/protein_converter.py $input $output
+```
+
 
 
 ###  Step 2) cleaning up the record name of each sequence
