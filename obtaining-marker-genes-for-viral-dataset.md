@@ -15,61 +15,44 @@ If you are working with corona virus, you can use [this link](https://corona.oma
 However, when you are working with other viral datasets and want to infer phylogeny using the sequencing reads of your samples, you need some closely related strains/species as reference gene markers. Here we describe how to do so:
 
 
-###  Step 1) Downloading the proteomes/cDNA of references.
+###  Step 1) Downloading the cDNA of references.
 
-First we need to download a set of proteomes and their CDNA from [NCBI refSeq](https://www.ncbi.nlm.nih.gov/refseq/) for your clade of interest.
-
-
-### important
-**This procedure assume that ** each record in  input fasta files in amino acid and nucleotide (`faa` and `fna`) sequences follow a pattern of 
-```
->lcl|xx*xxx_cds_xx*xxx
->lcl|xx*xxx_prot_xx*xxx
-```
-If you have other format, please contact us; we would be happy to make the pipeline more general 
-
+First we need to download a set of CDNA from [NCBI refSeq](https://www.ncbi.nlm.nih.gov/refseq/) for your clade of interest.
 
 
 As an example, consider you want to study Human orthopneumovirus and we include two outgroup reference species: Murine orthopneumovirus and Bovine orthopneumovirus. We found the link to their CDS and cDNA from NCBI. We can download them using the following
 
 
 ```
-mkdir input_faa_fna; cd input_faa_fna
-wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/857/565/GCA_000857565.1_ViralProj15251/GCA_000857565.1_ViralProj15251_cds_from_genomic.fna.gz
+mkdir myfolder
+cd myfolder
+mkdir input_faa; cd input_faa
 wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/857/565/GCA_000857565.1_ViralProj15251/GCA_000857565.1_ViralProj15251_translated_cds.faa.gz
 
-
-wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/266/525/GCA_003266525.1_ASM326652v1/GCA_003266525.1_ASM326652v1_cds_from_genomic.fna.gz
 wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/266/525/GCA_003266525.1_ASM326652v1/GCA_003266525.1_ASM326652v1_translated_cds.faa.gz
 
-
-wget  https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/849/305/GCA_000849305.1_ViralProj14697/GCA_000849305.1_ViralProj14697_cds_from_genomic.fna.gz
 wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/849/305/GCA_000849305.1_ViralProj14697/GCA_000849305.1_ViralProj14697_translated_cds.faa.gz
-
 
 gunzip -k *a.gz
 ```
 
-Instead of downloading both fna and faa, you could download only the fna files and use the following:
-
-```
-input="${accession}_cds.fna"
-output="${accession}_cds.faa"
-python read2tree/archive/scripts/protein_converter.py $input $output
-```
-
-
 
 ###  Step 2) cleaning up the record name of each sequence
 
-Here we use a python code (available in our github repo `read2tree/archive/scripts/clean_fasta_cdna_cds.py`) to clean the downloaded fasta files:
+Here we use a python code (available in our github repo `read2tree/archive/scripts/clean_fasta_cdna_cds.py`) to clean the downloaded fasta files. It also generates the amino-acid sequences using biopython. 
 
+We expect that the file extension of fasta files in `input_faa` is `faa`.
 
 ```
-cd ..
-mkdir DB
-python clean_fasta_cdna_cds.py input_faa_fna DB input_faa_fna/all_cdna_out.fa 
+# we are now in myfolder 
+
+python clean_fasta_cdna_cds.py input_faa 
 ```
+
+
+The output will be :
+
+
 `data` include all the fna and faa files.  The `DB` folder is an empty folder which is the output. `input_faa_fna/all_cdna_out.fa` is another output containing all the genomic sequences. 
 
 The reason to run this code is that the fasta records contain `[ value ]` and under score `_` which should be removed. Besides, we expect to have a five-letter code for each species name in fasta file names and also the beginning of each fasta record. Each fasta record for cds and translated_cds are in the format of  ` lcl|AF092942.1_cds_AAC96301.1_1` and  `lcl|AF092942.1_prot_AAC96301.1_1`. 
