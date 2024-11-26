@@ -78,7 +78,7 @@ The folder `clean_aa` is the output including all the faa files.  `dna_ref.fa` i
 
 The reason to run this code is that the fasta records contain under score `_` which should be removed. Besides, we expect to have a five-letter code for each species name in fasta file names and also the beginning of each fasta record. So this python code solve these issues.
 
-
+We also expect that the length of each fasta record is a multiply of 3 (each 3 is a codon). We add one or two `N` to the sequence to make this happen.
 
 
 The python code create a tsv file showing the new five-letter code assigned to each species.
